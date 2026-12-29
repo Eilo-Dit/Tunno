@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 $ErrorActionPreference = "Stop"
 
 # Ensure TLS 1.2 (and 1.3 if available) on Windows PowerShell 5.1
@@ -146,7 +146,7 @@ function Download-FileWithProgress {
 
     $interactive = Test-InteractiveConsole
 
-    # Tier 1: Built-in curl.exe (Win10 1803+ / Win11) — fast with native single-line progress bar
+    # Tier 1: Built-in curl.exe (Win10 1803+ / Win11) - fast with native single-line progress bar
     $curlExe = Get-Command "curl.exe" -CommandType Application -ErrorAction SilentlyContinue
     if ($curlExe) {
         $curlArgs = @("-fL", "--retry", "3", "--retry-delay", "1")
