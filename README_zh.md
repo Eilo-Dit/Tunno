@@ -135,6 +135,31 @@ irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
 
 ---
 
+## 使用入口与 Linux 用法
+
+Tunno 的所有入口共用同一份本地加密保险库（`~/.tunno/`），并在需要时自动拉起单实例后台 Daemon：
+
+| 入口方式 | 启动方式 | 适用场景 |
+| :--- | :--- | :--- |
+| **桌面应用** | 双击 `Tunno.app`（macOS）或 `Tunno.exe`（Windows） | 日常运维工作台、原生系统托盘与实时审批弹窗 |
+| **Web UI（`tun ui`）** | `tun ui` · `tun ui --browser` · `tun ui --no-open` | 从终端唤起窗口、强制用浏览器打开或仅输出带 Token 的访问地址 |
+| **命令行（`tun` / `tunno`）** | `tun list` · `tun exec` · `tun sftp` · `tun sql` · `tun redis` | 终端快捷运维与无密 CLI AI Agent 调用 |
+| **MCP Server** | `tun mcp`（`stdio`）或 `http://127.0.0.1:<port>/mcp` | 标准 MCP 客户端与各类 AI 编辑器 |
+| **后台 Daemon** | 按需自动拉起，或 `tun daemon run [--no-tray] [--port]` | 常驻本地保险库、连接池与无桌面服务器守护进程 |
+
+**Linux 使用说明**：
+- **桌面版 Linux**：直接运行 `tun ui` 会以无地址栏的 Chromium/Chrome `--app` 模式打开工作台（也可加 `--browser` 强制用默认浏览器打开）；`tun` CLI 与 `tun mcp` 同样开箱即用。
+- **无桌面 / 远程 Linux 服务器**：可直接通过 SSH 使用 `tun` CLI 或 `tun mcp`；如需用浏览器可视化配置连接，利用 SSH 端口转发访问本地回环地址即可（Daemon 仅监听 `127.0.0.1`，不暴露公网端口）：
+  ```bash
+  # 在远程 Linux 服务器上：拉起 Daemon 并打印带鉴权 Token 的本地地址
+  tun ui --no-open
+
+  # 在自己电脑上：转发 19820 端口，然后直接打开上面打印的地址
+  ssh -L 19820:127.0.0.1:19820 user@your-linux-host
+  ```
+
+---
+
 ## 5 秒接入任意 AI Agent
 
 打开 Tunno（双击 `Tunno.app` 或执行 `tun ui`），点击右上角 **「⚡ 接入 AI」**：

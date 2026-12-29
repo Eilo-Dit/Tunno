@@ -135,6 +135,31 @@ Installs `tunno.exe`, `tun.exe`, and console-free `Tunno.exe` into `%LOCALAPPDAT
 
 ---
 
+## Entry Points &amp; Linux Usage
+
+All entry points share the same local encrypted vault (`~/.tunno/`) and auto-start the single-instance daemon on demand:
+
+| Entry Point | How to Launch | Best For |
+| :--- | :--- | :--- |
+| **Desktop App** | Double-click `Tunno.app` (macOS) or `Tunno.exe` (Windows) | Daily workbench, native system tray &amp; live approval popups |
+| **Web UI (`tun ui`)** | `tun ui` · `tun ui --browser` · `tun ui --no-open` | Open native/app window, force default browser, or print tokenized URL |
+| **CLI (`tun` / `tunno`)** | `tun list` · `tun exec` · `tun sftp` · `tun sql` · `tun redis` | Direct terminal ops &amp; zero-credential CLI AI agents |
+| **MCP Server** | `tun mcp` (`stdio`) or `http://127.0.0.1:<port>/mcp` | Standard MCP clients &amp; AI IDEs |
+| **Daemon** | Auto-started, or `tun daemon run [--no-tray] [--port]` | Background vault, tunnel pool &amp; headless service |
+
+**Using Tunno on Linux**:
+- **Desktop Linux**: Run `tun ui` to launch a frameless Chromium/Chrome `--app` window (or `tun ui --browser` for your default browser). `tun` CLI and `tun mcp` work out of the box.
+- **Headless / Remote Linux Server**: Use `tun` CLI / `tun mcp` directly over SSH, or manage connections from your local browser via SSH port forwarding (the daemon only binds `127.0.0.1`):
+  ```bash
+  # On remote Linux: start daemon in background & print the authenticated URL
+  tun ui --no-open
+
+  # On your laptop: forward port 19820, then open the printed URL locally
+  ssh -L 19820:127.0.0.1:19820 user@your-linux-host
+  ```
+
+---
+
 ## Connect Any AI Agent in 5 Seconds
 
 Open Tunno (`Tunno.app` or `tun ui`) and click **⚡ Connect AI** in the top-right bar:
