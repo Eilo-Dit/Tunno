@@ -1,4 +1,7 @@
-# <img src="./internal/desktop/assets/appicon.png" alt="Tunno" width="28" align="absmiddle" /> Tunno (`tun`)
+<h1 align="center">
+  <img src="./internal/desktop/assets/appicon.png" alt="Tunno" width="32" align="absmiddle" />
+  Tunno (<code>tun</code>)
+</h1>
 
 <p align="center">
   <strong>一处配置的人机共用运维工作台，面向所有 AI Agent 的无密安全代理网关。</strong><br/>
@@ -6,14 +9,21 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Eilo-Dit/Tunno/releases"><img src="https://img.shields.io/github/v/release/Eilo-Dit/Tunno?display_name=tag&style=flat-square&color=3b82f6" alt="Latest Release" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Eilo-Dit/Tunno?style=flat-square&color=22c55e" alt="License" /></a>
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1?style=flat-square" alt="Platforms" />
+</p>
+
+<p align="center">
   <a href="./README.md">English</a> ·
   <a href="https://github.com/Eilo-Dit/Tunno/releases">下载 Releases</a> ·
+  <a href="#架构与安全模型">安全模型</a> ·
   <a href="#快速安装">快速安装</a> ·
   <a href="#5-秒接入任意-ai-agent">接入 AI</a>
 </p>
 
 <p align="center">
-  <img src="./docs/assets/tunno-showcase.png" alt="Tunno 全景实机预览：多协议保险库、SSH & SFTP 分屏、SQL DataGrid、Antigravity CLI 实战与 AI 实时权限管控" width="680" />
+  <img src="./docs/assets/tunno-showcase.png" alt="Tunno 全景实机预览：多协议保险库、SSH & SFTP 分屏、SQL DataGrid、Antigravity CLI 实战与 AI 实时权限管控" width="100%" />
 </p>
 
 ---
@@ -46,9 +56,30 @@
 
 ---
 
+## 架构与安全模型
+
+```text
+任意 AI Agent（Antigravity / Claude Code / Cursor / Codex / MCP）
+   │  仅传递连接别名与指令（全程零凭证）
+   ▼
+Tunno 本地 Daemon（127.0.0.1:19820 · Bearer 鉴权 · Host 防重绑定）
+   ├─ 调用方进程溯源 & 按 Agent 动态 ACL（只读 / 禁访 / 暂停）
+   ├─ SQL / Redis 风险校验 & 桌面实时弹窗审批
+   └─ 本地 AES-256-GCM 保险库（~/.tunno/tunno.db，仅在内存中解密）
+   │  经认证连接（支持最多 5 级 SSH 跳板机 / HTTP / SOCKS5 代理）
+   ▼
+SSH / SFTP / FTP(S) · MySQL · PostgreSQL · ClickHouse · SQLite · Redis
+```
+
+- **100% 本地运行、零遥测**：所有凭证、配置与审计日志仅存于本机（`~/.tunno/`，可通过 `TUNNO_DATA_DIR` 或 `--data-dir` 覆盖），无任何云端同步或数据上报。
+- **本机回环强隔离**：Daemon 仅监听 `127.0.0.1`，严格校验 HTTP `Host` 头（防御 DNS 重绑定攻击），`/api/*` 与 `/mcp` 接口均需每次启动生成的 Bearer Token 或 `HttpOnly` Cookie 鉴权。
+- **密钥存储边界说明**：默认模式使用 `0600` 权限的 `~/.tunno/master.key` 实现无感启动，确保密钥永不进入提示词、大模型上下文与 Shell 历史；若还希望防范同系统用户下不受信任的本地进程直接读取磁盘文件，可在设置中开启 **Argon2id 主密码模式**（密钥仅驻留内存，通过界面或 `tun unlock` 解锁）。
+
+---
+
 ## 快速安装
 
-### macOS / Linux（一行命令）
+**macOS / Linux**（一行命令）
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
@@ -57,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
 - **macOS**：自动安装 Universal `/Applications/Tunno.app`，自动执行 `xattr -cr` 解除拦截，并软链 `tunno` 与 `tun`。
 - **Linux**：自动下载 `amd64`/`arm64` 静态二进制到 `/usr/local/bin/tunno` 并建立 `tun` 软链。
 
-### Windows（PowerShell 一行命令）
+**Windows**（PowerShell 一行命令）
 
 ```powershell
 irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
@@ -65,15 +96,42 @@ irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
 
 自动安装 `tunno.exe`、`tun.exe` 与无黑框双击版 `Tunno.exe` 到 `%LOCALAPPDATA%\Tunno\bin` 并写入用户 `PATH`。
 
+> **平滑升级**：再次执行上方安装脚本即可覆盖更新，并自动重启正在运行的 Daemon。
+
 ### 手动下载（[GitHub Releases](https://github.com/Eilo-Dit/Tunno/releases)）
 
 | 平台 | 文件 |
 | :--- | :--- |
-| **macOS（M 芯片 + Intel 通用）** | `Tunno-vX.Y.Z-macOS-universal.zip`（内含 `Tunno.app`） |
-| **Windows（amd64 / arm64）** | `Tunno-vX.Y.Z-windows-amd64.exe`（直接双击）或 `tunno_X.Y.Z_windows_*.zip` |
+| **macOS（M 芯片 + Intel 通用）** | `Tunno-vX.Y.Z-macOS-universal.zip`（内含 `Tunno.app`）或 `tunno_X.Y.Z_darwin_*.tar.gz`（纯 CLI） |
+| **Windows（amd64 / arm64）** | `Tunno-vX.Y.Z-windows-*.exe`（直接双击）或 `tunno_X.Y.Z_windows_*.zip` |
 | **Linux（amd64 / arm64）** | `tunno_X.Y.Z_linux_*.tar.gz` |
 
-> **macOS 手动解压提示**：手动拖入 `/Applications` 后首次打开前执行一次 `xattr -cr /Applications/Tunno.app` 即可（一行脚本已自动处理）。
+> **macOS 手动解压提示**：手动拖入 `/Applications` 后首次打开前执行一次 `xattr -cr /Applications/Tunno.app` 即可（一行脚本已自动处理）。每个版本均附带 SHA-256 `checksums.txt`。
+
+<details>
+<summary><strong>数据目录与卸载方式</strong></summary>
+
+- **数据目录**：`~/.tunno/`（Windows 为 `%USERPROFILE%\.tunno\`），存放 `tunno.db`、可选 `master.key` 与运行日志。
+- **macOS**：
+  ```bash
+  tun daemon stop 2>/dev/null || true
+  rm -rf /Applications/Tunno.app /usr/local/bin/tunno /usr/local/bin/tun
+  # 如需同时清除本地保险库与配置：rm -rf ~/.tunno
+  ```
+- **Linux**：
+  ```bash
+  tun daemon stop 2>/dev/null || true
+  sudo rm -f /usr/local/bin/tunno /usr/local/bin/tun
+  # 如需同时清除本地保险库与配置：rm -rf ~/.tunno
+  ```
+- **Windows（PowerShell）**：
+  ```powershell
+  tun daemon stop 2>$null
+  Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Tunno"
+  # 如需同时清除本地保险库与配置：Remove-Item -Recurse -Force "$env:USERPROFILE\.tunno"
+  ```
+
+</details>
 
 ---
 
@@ -85,7 +143,27 @@ irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
 | :--- | :--- | :--- |
 | **一键复制提示词** *(最推荐)* | 复制内置提示词粘贴进对话，AI 自动通过 `tun list --json` 发现别名并无密执行 | Antigravity、Claude Code、Cursor、Codex、Kiro、Windsurf 等所有终端型 AI |
 | **标准 MCP Server** | `stdio`：`tun mcp` · `HTTP`：`http://127.0.0.1:<port>/mcp`（Bearer Token） | 任意支持 MCP 的编辑器或客户端 |
-| **生成项目规则文件** | `tun init-rule --target claude\|cursor\|agents\|skill` | 自动生成 `CLAUDE.md`、`.cursor/rules/tunno.mdc`、`AGENTS.md`、`SKILL.md` |
+| **生成项目规则文件** | `tun init-rule --target claude\|cursor\|agents\|skill\|all` | 自动生成 `CLAUDE.md`、`.cursor/rules/tunno.mdc`、`AGENTS.md`、`SKILL.md` |
+
+<details>
+<summary><strong>手动配置 MCP JSON 与暴露工具列表</strong></summary>
+
+在任意支持 MCP 的客户端中添加 `stdio` 配置：
+
+```json
+{
+  "mcpServers": {
+    "tunno": {
+      "command": "tun",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+暴露的 MCP 工具：`list_connections`、`ssh_exec`、`ssh_upload`、`ssh_download`、`sql_query`、`sql_schema`、`redis_exec`。
+
+</details>
 
 ---
 
@@ -106,7 +184,8 @@ tun sql analytics-ch "SELECT count() FROM events" --format json
 tun schema analytics-ch default events
 tun redis cache-redis GET app:version
 
-# Daemon 状态查看与一键重启恢复
+# 保险库解锁与 Daemon 管理
+tun unlock                # 开启 Argon2id 主密码模式后在终端解锁保险库
 tun daemon status
 tun daemon restart
 tun daemon stop
@@ -116,17 +195,20 @@ tun daemon stop
 
 ## 从源码构建
 
-需要 Go 1.24+ 与 Node.js 20+。
+需要 **Go 1.26+** 与 **Node.js 20+**。
 
 ```bash
 git clone https://github.com/Eilo-Dit/Tunno.git
 cd Tunno
 
 make all            # 构建前端 + 二进制（macOS 同时生成 bin/Tunno.app）
-make install-local  # 安装命令行到 /usr/local/bin（tunno + 短别名 tun）
+# 或一步完成构建并安装 CLI（tunno + tun）到 /usr/local/bin：
+make install-local
 make test           # 运行全部测试
 ```
 
+---
+
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) — 欢迎提交 Issue 与 Pull Request。
