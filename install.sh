@@ -19,13 +19,30 @@ case "$OS" in
   *) echo "Unsupported OS: $OS (use install.ps1 on Windows)" >&2; exit 1 ;;
 esac
 
+resolve_latest_version() {
+  ver="$(curl -fsSL --retry 2 --retry-delay 1 "https://api.github.com/repos/${REPO}/releases/latest" 2>/dev/null \
+    | grep '"tag_name":' \
+    | head -n 1 \
+    | sed -E 's/.*"v?([^"]+)".*/\1/' || true)"
+  if [ -n "$ver" ]; then
+    printf '%s\n' "$ver"
+    return 0
+  fi
+
+  # Fallback: follow /releases/latest redirect (avoids GitHub API rate limits on shared IPs)
+  final_url="$(curl -fsSLI --retry 2 --retry-delay 1 -o /dev/null -w '%{url_effective}' "https://github.com/${REPO}/releases/latest" 2>/dev/null || true)"
+  ver="$(printf '%s\n' "$final_url" | sed -nE 's#.*/releases/tag/v?([^/?#]+).*#\1#p' | head -n 1)"
+  if [ -n "$ver" ]; then
+    printf '%s\n' "$ver"
+    return 0
+  fi
+  return 1
+}
+
 if [ -n "${TUNNO_VERSION:-}" ]; then
   VERSION="${TUNNO_VERSION#v}"
 else
-  VERSION="$(curl -fsSL "https://api.github.com/repos/${REPO}/releases/latest" \
-    | grep '"tag_name":' \
-    | head -n 1 \
-    | sed -E 's/.*"v?([^"]+)".*/\1/')"
+  VERSION="$(resolve_latest_version || true)"
 fi
 
 if [ -z "$VERSION" ]; then
@@ -40,6 +57,16 @@ ensure_dir() {
   dir="$1"
   if [ ! -d "$dir" ]; then
     mkdir -p "$dir" 2>/dev/null || sudo mkdir -p "$dir"
+  fi
+}
+
+download_file() {
+  url="$1"
+  dest="$2"
+  if [ -t 2 ]; then
+    curl -fL --retry 3 --retry-delay 1 --progress-bar "$url" -o "$dest"
+  else
+    curl -fsSL --retry 3 --retry-delay 1 "$url" -o "$dest"
   fi
 }
 
@@ -60,7 +87,7 @@ if [ "$OS" = "darwin" ]; then
   ZIP_FILE="${TMP_DIR}/Tunno.zip"
 
   echo "Downloading ${URL}..."
-  curl -fsSL "$URL" -o "$ZIP_FILE"
+  download_file "$URL" "$ZIP_FILE"
 
   if command -v ditto >/dev/null 2>&1; then
     ditto -x -k "$ZIP_FILE" "$TMP_DIR"
@@ -109,7 +136,7 @@ else
   TAR_FILE="${TMP_DIR}/tunno.tar.gz"
 
   echo "Downloading ${URL}..."
-  curl -fsSL "$URL" -o "$TAR_FILE"
+  download_file "$URL" "$TAR_FILE"
   tar -xzf "$TAR_FILE" -C "$TMP_DIR"
 
   if [ ! -f "${TMP_DIR}/tunno" ]; then
