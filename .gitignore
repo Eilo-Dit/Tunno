@@ -1,0 +1,24 @@
+# Binaries
+/tunno
+/tun
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+
+# Frontend
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+*.tsbuildinfo
+
+# Local / OS
+.DS_Store
+.env
+*.db
+*.db-wal
+*.db-shm
+
+# Tool state
+.openidea/
