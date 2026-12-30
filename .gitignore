@@ -19,6 +19,7 @@ web/dist/*
 *.db
 *.db-wal
 *.db-shm
+todo.txt
 
 # Tool state
 .openidea/
