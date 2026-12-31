@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Eilo-Dit/Tunno/internal/guard"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/guard"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 func newTestStore(t *testing.T) *SQLiteStore {

@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	_ "modernc.org/sqlite"
 
-	"github.com/Eilo-Dit/Tunno/internal/guard"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/guard"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 var _ model.Store = (*SQLiteStore)(nil)

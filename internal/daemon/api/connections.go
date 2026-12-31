@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 func (h *Handler) handleListConnections(w http.ResponseWriter, r *http.Request) {

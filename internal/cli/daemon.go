@@ -8,11 +8,11 @@ import (
 	"sync"
 	"syscall"
 
-	"github.com/Eilo-Dit/Tunno/internal/daemon"
-	"github.com/Eilo-Dit/Tunno/internal/desktop"
-	"github.com/Eilo-Dit/Tunno/internal/launcher"
-	"github.com/Eilo-Dit/Tunno/internal/model"
-	"github.com/Eilo-Dit/Tunno/internal/prompts"
+	"github.com/EiloPike/Tunno/internal/daemon"
+	"github.com/EiloPike/Tunno/internal/desktop"
+	"github.com/EiloPike/Tunno/internal/launcher"
+	"github.com/EiloPike/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/prompts"
 	"github.com/spf13/cobra"
 )
 

@@ -12,7 +12,7 @@ try {
     # PowerShell 7+ / modern .NET handles TLS negotiation via OS defaults
 }
 
-$Repo = if ($env:TUNNO_REPO) { $env:TUNNO_REPO } else { "Eilo-Dit/Tunno" }
+$Repo = if ($env:TUNNO_REPO) { $env:TUNNO_REPO } else { "EiloPike/Tunno" }
 $InstallDir = if ($env:TUNNO_INSTALL_DIR) { $env:TUNNO_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA "Tunno\bin" }
 
 function Test-InteractiveConsole {

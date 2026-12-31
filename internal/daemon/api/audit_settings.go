@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
-	"github.com/Eilo-Dit/Tunno/internal/prompts"
+	"github.com/EiloPike/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/prompts"
 )
 
 func (h *Handler) handleListAudit(w http.ResponseWriter, r *http.Request) {

@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Eilo-Dit/Tunno/releases"><img src="https://img.shields.io/github/v/release/Eilo-Dit/Tunno?display_name=tag&style=flat-square&color=3b82f6" alt="Latest Release" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Eilo-Dit/Tunno?style=flat-square&color=22c55e" alt="License" /></a>
+  <a href="https://github.com/EiloPike/Tunno/releases"><img src="https://img.shields.io/github/v/release/EiloPike/Tunno?display_name=tag&style=flat-square&color=3b82f6" alt="Latest Release" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/EiloPike/Tunno?style=flat-square&color=22c55e" alt="License" /></a>
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1?style=flat-square" alt="Platforms" />
 </p>
 
 <p align="center">
   <a href="./README.md">English</a> ·
-  <a href="https://github.com/Eilo-Dit/Tunno/releases">下载 Releases</a> ·
+  <a href="https://github.com/EiloPike/Tunno/releases">下载 Releases</a> ·
   <a href="#架构与安全模型">安全模型</a> ·
   <a href="#快速安装">快速安装</a> ·
   <a href="#5-秒接入任意-ai-agent">接入 AI</a>
@@ -82,7 +82,7 @@ SSH / SFTP / FTP(S) · MySQL · PostgreSQL · ClickHouse · SQLite · Redis
 **macOS / Linux**（一行命令）
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/EiloPike/Tunno/main/install.sh | sh
 ```
 
 - **macOS**：自动安装 Universal `/Applications/Tunno.app`，自动执行 `xattr -cr` 解除拦截，并软链 `tunno` 与 `tun`。
@@ -91,14 +91,14 @@ curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
 **Windows**（PowerShell 一行命令）
 
 ```powershell
-irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/EiloPike/Tunno/main/install.ps1 | iex
 ```
 
 自动安装 `tunno.exe`、`tun.exe` 与无黑框双击版 `Tunno.exe` 到 `%LOCALAPPDATA%\Tunno\bin` 并写入用户 `PATH`。
 
 > **平滑升级**：再次执行上方安装脚本即可覆盖更新，并自动重启正在运行的 Daemon。
 
-### 手动下载（[GitHub Releases](https://github.com/Eilo-Dit/Tunno/releases)）
+### 手动下载（[GitHub Releases](https://github.com/EiloPike/Tunno/releases)）
 
 | 平台 | 文件 |
 | :--- | :--- |
@@ -223,7 +223,7 @@ tun daemon stop
 需要 **Go 1.26+** 与 **Node.js 20+**。
 
 ```bash
-git clone https://github.com/Eilo-Dit/Tunno.git
+git clone https://github.com/EiloPike/Tunno.git
 cd Tunno
 
 make all            # 构建前端 + 二进制（macOS 同时生成 bin/Tunno.app）

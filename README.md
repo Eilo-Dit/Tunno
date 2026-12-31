@@ -9,14 +9,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Eilo-Dit/Tunno/releases"><img src="https://img.shields.io/github/v/release/Eilo-Dit/Tunno?display_name=tag&style=flat-square&color=3b82f6" alt="Latest Release" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Eilo-Dit/Tunno?style=flat-square&color=22c55e" alt="License" /></a>
+  <a href="https://github.com/EiloPike/Tunno/releases"><img src="https://img.shields.io/github/v/release/EiloPike/Tunno?display_name=tag&style=flat-square&color=3b82f6" alt="Latest Release" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/EiloPike/Tunno?style=flat-square&color=22c55e" alt="License" /></a>
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-6366f1?style=flat-square" alt="Platforms" />
 </p>
 
 <p align="center">
   <a href="./README_zh.md">简体中文</a> ·
-  <a href="https://github.com/Eilo-Dit/Tunno/releases">Releases</a> ·
+  <a href="https://github.com/EiloPike/Tunno/releases">Releases</a> ·
   <a href="#how-it-works">Security</a> ·
   <a href="#quick-install">Quick Install</a> ·
   <a href="#connect-any-ai-agent-in-5-seconds">Connect AI</a>
@@ -82,7 +82,7 @@ SSH / SFTP / FTP(S) · MySQL · PostgreSQL · ClickHouse · SQLite · Redis
 **macOS &amp; Linux** (One-Line Installer)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/EiloPike/Tunno/main/install.sh | sh
 ```
 
 - **macOS**: Installs Universal `/Applications/Tunno.app`, clears quarantine (`xattr -cr`), and links `tunno` &amp; `tun`.
@@ -91,14 +91,14 @@ curl -fsSL https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.sh | sh
 **Windows** (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/Eilo-Dit/Tunno/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/EiloPike/Tunno/main/install.ps1 | iex
 ```
 
 Installs `tunno.exe`, `tun.exe`, and console-free `Tunno.exe` into `%LOCALAPPDATA%\Tunno\bin` and adds it to User `PATH`.
 
 > **Upgrade**: Re-run the installer above — it automatically restarts any running daemon in place.
 
-### Manual Download ([GitHub Releases](https://github.com/Eilo-Dit/Tunno/releases))
+### Manual Download ([GitHub Releases](https://github.com/EiloPike/Tunno/releases))
 
 | Platform | Artifact |
 | :--- | :--- |
@@ -223,7 +223,7 @@ tun daemon stop
 Requires **Go 1.26+** and **Node.js 20+**.
 
 ```bash
-git clone https://github.com/Eilo-Dit/Tunno.git
+git clone https://github.com/EiloPike/Tunno.git
 cd Tunno
 
 make all            # Build frontend + binary (macOS also builds bin/Tunno.app)

@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Eilo-Dit/Tunno/internal/calleracl"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/calleracl"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 // CallerDeniedError represents a request blocked by Live Caller Access Control.

@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 	"github.com/mark3labs/mcp-go/server"
 )
 

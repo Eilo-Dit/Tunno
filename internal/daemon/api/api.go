@@ -11,9 +11,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/approval"
-	"github.com/Eilo-Dit/Tunno/internal/calleracl"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/approval"
+	"github.com/EiloPike/Tunno/internal/calleracl"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 type GuardBlockedError struct{ Reason, RuleID string }

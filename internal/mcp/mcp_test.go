@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 type mockBackend struct {

@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Eilo-Dit/Tunno/internal/cli"
-	"github.com/Eilo-Dit/Tunno/internal/connector"
-	"github.com/Eilo-Dit/Tunno/internal/guard"
-	"github.com/Eilo-Dit/Tunno/internal/model"
-	"github.com/Eilo-Dit/Tunno/internal/vault"
+	"github.com/EiloPike/Tunno/internal/cli"
+	"github.com/EiloPike/Tunno/internal/connector"
+	"github.com/EiloPike/Tunno/internal/guard"
+	"github.com/EiloPike/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/vault"
 )
 
 // version is overridden at build time via -ldflags "-X main.version=...".

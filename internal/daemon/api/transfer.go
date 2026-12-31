@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 	"golang.org/x/crypto/argon2"
 )
 

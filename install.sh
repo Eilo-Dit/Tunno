@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-REPO="${TUNNO_REPO:-Eilo-Dit/Tunno}"
+REPO="${TUNNO_REPO:-EiloPike/Tunno}"
 INSTALL_DIR="${TUNNO_INSTALL_DIR:-/usr/local/bin}"
 APP_DIR="/Applications"
 APP_PATH="${APP_DIR}/Tunno.app"

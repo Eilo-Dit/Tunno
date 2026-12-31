@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/Eilo-Dit/Tunno/internal/daemon"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/daemon"
+	"github.com/EiloPike/Tunno/internal/model"
 	"github.com/spf13/cobra"
 )
 

@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/approval"
-	"github.com/Eilo-Dit/Tunno/internal/caller"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/approval"
+	"github.com/EiloPike/Tunno/internal/caller"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 type callerCtxKey struct{}

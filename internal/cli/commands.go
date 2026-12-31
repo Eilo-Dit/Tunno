@@ -6,10 +6,10 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/Eilo-Dit/Tunno/internal/daemon"
-	"github.com/Eilo-Dit/Tunno/internal/launcher"
-	agentmcp "github.com/Eilo-Dit/Tunno/internal/mcp"
-	"github.com/Eilo-Dit/Tunno/internal/prompts"
+	"github.com/EiloPike/Tunno/internal/daemon"
+	"github.com/EiloPike/Tunno/internal/launcher"
+	agentmcp "github.com/EiloPike/Tunno/internal/mcp"
+	"github.com/EiloPike/Tunno/internal/prompts"
 	"github.com/spf13/cobra"
 )
 

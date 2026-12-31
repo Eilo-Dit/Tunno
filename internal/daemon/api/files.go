@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 const maxPreviewContentBytes = 2 * 1024 * 1024 // 2MB

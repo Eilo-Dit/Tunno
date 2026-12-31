@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Eilo-Dit/Tunno/internal/guard"
-	"github.com/Eilo-Dit/Tunno/internal/model"
-	"github.com/Eilo-Dit/Tunno/internal/vault"
+	"github.com/EiloPike/Tunno/internal/guard"
+	"github.com/EiloPike/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/vault"
 )
 
 func TestTransferExportImportRoundTrip(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 func TestResolvePolicy(t *testing.T) {

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/caller"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/caller"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 type APIError struct {

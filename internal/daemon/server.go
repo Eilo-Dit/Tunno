@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
-	tunno "github.com/Eilo-Dit/Tunno"
-	"github.com/Eilo-Dit/Tunno/internal/approval"
-	"github.com/Eilo-Dit/Tunno/internal/calleracl"
-	"github.com/Eilo-Dit/Tunno/internal/daemon/api"
-	agentmcp "github.com/Eilo-Dit/Tunno/internal/mcp"
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	tunno "github.com/EiloPike/Tunno"
+	"github.com/EiloPike/Tunno/internal/approval"
+	"github.com/EiloPike/Tunno/internal/calleracl"
+	"github.com/EiloPike/Tunno/internal/daemon/api"
+	agentmcp "github.com/EiloPike/Tunno/internal/mcp"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 // ServerConfig configures the local Tunno Daemon HTTP/WS/MCP server.

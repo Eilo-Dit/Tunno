@@ -1,4 +1,4 @@
-module github.com/Eilo-Dit/Tunno
+module github.com/EiloPike/Tunno
 
 go 1.26.0
 

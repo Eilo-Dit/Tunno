@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 var sqlConnTypes = []model.ConnectionType{model.ConnClickHouse, model.ConnMySQL, model.ConnPostgres, model.ConnSQLite}

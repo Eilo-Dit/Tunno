@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 func chHTTPConn(rawURL, db, user, pass string, tlsEnabled bool) model.ConnectionWithSecret {

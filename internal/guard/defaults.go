@@ -1,6 +1,6 @@
 package guard
 
-import "github.com/Eilo-Dit/Tunno/internal/model"
+import "github.com/EiloPike/Tunno/internal/model"
 
 func builtinRule(id, target, pattern, desc string) model.GuardRule {
 	return model.GuardRule{

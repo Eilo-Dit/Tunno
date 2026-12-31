@@ -12,7 +12,7 @@ import (
 
 	"github.com/jlaffaye/ftp"
 
-	"github.com/Eilo-Dit/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/model"
 )
 
 type ftpOperator struct {

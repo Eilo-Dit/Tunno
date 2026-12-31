@@ -15,10 +15,10 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"github.com/Eilo-Dit/Tunno/internal/connector"
-	"github.com/Eilo-Dit/Tunno/internal/guard"
-	"github.com/Eilo-Dit/Tunno/internal/model"
-	"github.com/Eilo-Dit/Tunno/internal/vault"
+	"github.com/EiloPike/Tunno/internal/connector"
+	"github.com/EiloPike/Tunno/internal/guard"
+	"github.com/EiloPike/Tunno/internal/model"
+	"github.com/EiloPike/Tunno/internal/vault"
 )
 
 func setupRealDaemon(t *testing.T) (*Server, *vault.SQLiteStore, string) {
